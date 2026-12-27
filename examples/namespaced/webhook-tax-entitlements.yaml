@@ -1,0 +1,49 @@
+apiVersion: webhooks.stripe.m.crossplane.io/v1alpha1
+kind: Endpoint
+metadata:
+  name: payments
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  writeConnectionSecretToRef:
+    name: stripe-webhook-payments
+  forProvider:
+    url: https://api.example.com/webhooks/stripe
+    description: Payment and subscription events
+    enabledEvents:
+      - payment_intent.succeeded
+      - payment_intent.payment_failed
+      - customer.subscription.created
+      - customer.subscription.deleted
+---
+apiVersion: tax.stripe.m.crossplane.io/v1alpha1
+kind: TaxRate
+metadata:
+  name: us-ca-sales
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    displayName: CA Sales Tax
+    inclusive: false
+    percentage: 7.25
+    country: US
+    state: CA
+    taxType: sales_tax
+---
+apiVersion: entitlements.stripe.m.crossplane.io/v1alpha1
+kind: Feature
+metadata:
+  name: advanced-analytics
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    name: Advanced Analytics
+    lookupKey: advanced_analytics

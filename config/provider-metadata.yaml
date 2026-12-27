@@ -1,0 +1,460 @@
+name: stripe/stripe
+resources:
+    stripe_billing_meter Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: 'Meters specify how to aggregate meter events over a billing period. Meter events represent the actions that customers take in your system. Meters attach to prices and form the basis of the bill. Related guide: Usage based billing https://docs.stripe.com/billing/subscriptions/usage-based'
+        name: stripe_billing_meter Resource - terraform-provider-stripe
+        title: stripe_billing_meter Resource - terraform-provider-stripe
+        argumentDocs:
+            customer_mapping: '(Block List, Max: 1) Fields that specify how to map a meter event to a customer. (see below for nested schema)'
+            default_aggregation: '(Block List, Min: 1, Max: 1) The default settings to aggregate a meter''s events with. (see below for nested schema)'
+            dimension_payload_keys: (List of String) Set of keys that will be used to group meter events by. Each key must be present in the event payload.
+            display_name: (String) The meter’s name. Not visible to the customer.
+            event_name: (String) The name of the meter event to record usage for. Corresponds with the event_name field on meter events.
+            event_payload_key: (String) The key in the meter event payload to use for mapping the event to a customer.
+            event_time_window: (String) The time window which meter events have been pre-aggregated for, if any.
+            formula: (String) Specifies how events are aggregated. Allowed values are count to count the number of events, sum to sum each event's value and last to take the last event's value in the window.
+            id: (String) The ID of this resource.
+            status: (String) The meter's status.
+            type: (String) The method for mapping a meter event to a customer. Must be by_id.
+            value_settings: '(Block List, Max: 1) Fields that specify how to calculate a meter event''s value. (see below for nested schema)'
+        importStatements: []
+    stripe_coupon Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A coupon contains information about a percent-off or amount-off discount you might want to apply to a customer. Coupons may be applied to subscriptions https://stripe.com/docs/api#subscriptions, invoices https://stripe.com/docs/api#invoices, checkout sessions https://stripe.com/docs/api/checkout/sessions, quotes https://stripe.com/docs/api#quotes, and more. Coupons do not work with conventional one-off charges https://stripe.com/docs/api#create_charge or payment intents https://stripe.com/docs/api/payment_intents.
+        name: stripe_coupon Resource - terraform-provider-stripe
+        title: stripe_coupon Resource - terraform-provider-stripe
+        argumentDocs:
+            amount_off: (Number) A positive integer representing the amount to subtract from an invoice total (required if percent_off is not passed).
+            applies_to: '(Block List, Max: 1) A hash containing directions for what this Coupon will apply discounts to. (see below for nested schema)'
+            configuration: (Map of String) The configuration values of the script. The keys and values are specific to the script implementation.
+            currency: (String) Three-letter ISO code for the currency of the amount_off parameter (required if amount_off is passed).
+            currency_options: (Block List) Coupons defined in each available currency option (only supported if amount_off is passed). Each key must be a three-letter ISO currency code and a supported currency. (see below for nested schema)
+            display_name: (String) The name of the script used to calculate the discount.
+            duration: (String) Specifies how long the discount will be in effect if used on a subscription. Defaults to once.
+            duration_in_months: (Number) Required only if duration is repeating, in which case it must be a positive integer that specifies the number of months the discount will be in effect.
+            id: (String) The ID of this resource.
+            key: (String)
+            max_redemptions: (Number) A positive integer specifying the number of times the coupon can be redeemed before it's no longer valid. For example, you might have a 50% off coupon that the first 20 readers of your blog can use.
+            metadata: (Map of String)
+            name: (String) Name of the coupon displayed to customers on, for instance invoices, or receipts. By default the id is shown if name is not set.
+            percent_off: (Number) A positive float larger than 0, and smaller or equal to 100, that represents the discount the coupon will apply (required if amount_off is not passed).
+            products: (List of String) An array of Product IDs that this Coupon will apply to.
+            redeem_by: (Number) Unix timestamp specifying the last time at which the coupon can be redeemed. After the redeem_by date, the coupon can no longer be applied to new customers.
+            script: '(Block List, Max: 1) Configuration of the script used to calculate the discount. (see below for nested schema)'
+            times_redeemed: (Number) Number of times this coupon has been applied to a customer.
+            type: (String) One of amount_off, percent_off, or script. Describes the type of coupon logic used to calculate the discount.
+            valid: (Boolean) Taking account of the above properties, whether this coupon can still be applied to a customer.
+        importStatements: []
+    stripe_customer Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: This object represents a customer of your business. Use it to create recurring charges https://stripe.com/docs/invoicing/customer, save payment https://stripe.com/docs/payments/save-during-payment and contact information, and track payments that belong to the same customer.
+        name: stripe_customer Resource - terraform-provider-stripe
+        title: stripe_customer Resource - terraform-provider-stripe
+        argumentDocs:
+            address: '(Block List, Max: 1) (see below for nested schema)'
+            amount_tax_display: (String) How line-item prices and amounts will be displayed with respect to tax on invoice PDFs. One of exclude_tax or include_inclusive_tax. include_inclusive_tax will include inclusive tax (and exclude exclusive tax) in invoice PDF amounts. exclude_tax will exclude all tax (inclusive and exclusive alike) from invoice PDF amounts.
+            automatic_tax: (String) Surfaces if automatic tax computation is possible given the current customer location information.
+            available: (Map of String) A hash of all cash balances available to this customer. You cannot delete a customer with any cash balances, even if the balance is 0. Amounts are represented in the smallest currency unit.
+            balance: (Number) An integer amount in cents (or local equivalent) that represents the customer's current balance, which affect the customer's future invoices. A negative amount represents a credit that decreases the amount due on an invoice; a positive amount increases the amount due on an invoice.
+            business_name: (String)
+            carrier: (String) The delivery service that shipped a physical product, such as Fedex, UPS, USPS, etc.
+            cash_balance: '(Block List, Max: 1) Balance information and default balance settings for this customer. (see below for nested schema)'
+            city: (String) City, district, suburb, town, or village.
+            country: (String) A freeform text field for the country. However, in order to activate some tax features, the format should be a two-letter country code (ISO 3166-1 alpha-2).
+            currency: (String) Three-letter ISO code for the currency the customer can be charged in for recurring billing purposes.
+            custom_fields: (List of List of String)
+            customer: (String) The ID of the customer whose cash balance this object represents.
+            customer_account: (String)
+            default_payment_method: (String) ID of a payment method that's attached to the customer, to be used as the customer's default payment method for subscriptions and invoices.
+            delinquent: (Boolean) Tracks the most recent state change on any invoice belonging to the customer. Paying an invoice or marking it uncollectible via the API will set this field to false. An automatic payment failure or passing the invoice.due_date will set this field to true. If an invoice becomes uncollectible by dunning, delinquent doesn't reset to false. If you care whether the customer has paid their most recent subscription invoice, use subscription.status instead. Paying or marking uncollectible any customer invoice regardless of whether it is the latest invoice for a subscription will always set this field to false.
+            description: (String) An arbitrary string that you can attach to a customer object. It is displayed alongside the customer in the dashboard.
+            email: (String) Customer's email address. It's displayed alongside the customer in your dashboard and can be useful for searching and tracking. This may be up to 512 characters.
+            footer: (String) Default footer to be displayed on invoices for this customer.
+            id: (String) The ID of this resource.
+            individual_name: (String)
+            invoice_prefix: (String) The prefix for the customer used to generate unique invoice numbers. Must be 3–12 uppercase letters or numbers.
+            invoice_settings: '(Block List, Max: 1) Default invoice settings for this customer. (see below for nested schema)'
+            ip_address: (String)
+            line1: (String) Address line 1, such as the street, PO Box, or company name.
+            line2: (String) Address line 2, such as the apartment, suite, unit, or building.
+            metadata: (Map of String)
+            name: (String) The customer's full name or business name.
+            next_invoice_sequence: (Number) The sequence to be used on the customer's next invoice. Defaults to 1.
+            payment_method: (String)
+            phone: (String) The customer's phone number.
+            postal_code: (String) ZIP or postal code.
+            preferred_locales: (List of String) Customer's preferred languages, ordered by preference.
+            provider: (String) The tax calculation provider used for location resolution. Defaults to stripe when not using a third-party provider.
+            reconciliation_mode: (String) Controls how funds transferred by the customer are applied to payment intents and invoices. Valid options are automatic, manual, or merchant_default. For more information about these reconciliation modes, see Reconciliation.
+            rendering_options: '(Block List, Max: 1) (see below for nested schema)'
+            settings: '(Block List, Max: 1) Settings controlling the behavior of the customer''s cash balance, such as reconciliation of funds received. (see below for nested schema)'
+            shipping: '(Block List, Max: 1) (see below for nested schema)'
+            state: (String) State, county, province, or region.
+            tax: '(Block List, Max: 1) Tax details about the customer. (see below for nested schema)'
+            tax_exempt: (String) The customer's tax exemption. One of none, exempt, or reverse.
+            tax_id_data: (Block List) The customer's tax IDs. (see below for nested schema)
+            template: (String) ID of the invoice rendering template to use for future invoices.
+            test_clock: (String) ID of the test clock to attach to the customer.
+            tracking_number: (String) The tracking number for a physical product, obtained from the delivery service. If multiple tracking numbers were generated for this purchase, please separate them with commas.
+            type: (String) Type of the tax ID, one of ad_nrt, ae_trn, al_tin, am_tin, ao_tin, ar_cuit, au_abn, au_arn, aw_tin, az_tin, ba_tin, bb_tin, bd_bin, bf_ifu, bg_uic, bh_vat, bj_ifu, bo_tin, br_cnpj, br_cpf, bs_tin, by_tin, ca_bn, ca_gst_hst, ca_pst_bc, ca_pst_mb, ca_pst_sk, ca_qst, cd_nif, ch_uid, ch_vat, cl_tin, cm_niu, cn_tin, co_nit, cr_tin, cv_nif, de_stn, do_rcn, ec_ruc, eg_tin, es_cif, et_tin, eu_oss_vat, eu_vat, gb_vat, ge_vat, gn_nif, hk_br, hr_oib, hu_tin, id_npwp, il_vat, in_gst, is_vat, jp_cn, jp_rn, jp_trn, ke_pin, kg_tin, kh_tin, kr_brn, kz_bin, la_tin, li_uid, li_vat, ma_vat, md_vat, me_pib, mk_vat, mr_nif, mx_rfc, my_frp, my_itn, my_sst, ng_tin, no_vat, no_voec, np_pan, nz_gst, om_vat, pe_ruc, ph_tin, ro_tin, rs_pib, ru_inn, ru_kpp, sa_vat, sg_gst, sg_uen, si_tin, sn_ninea, sr_fin, sv_nit, th_vat, tj_tin, tr_tin, tw_vat, tz_vat, ua_vat, ug_tin, us_ein, uy_ruc, uz_tin, uz_vat, ve_rif, vn_tin, za_vat, zm_tin, or zw_tin
+            validate_location: (String) A flag that indicates when Stripe should validate the customer tax location. Defaults to deferred.
+            value: (String) Value of the tax ID.
+        importStatements: []
+    stripe_entitlements_feature Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A feature represents a monetizable ability or functionality in your system. Features can be assigned to products, and when those products are purchased, Stripe will create an entitlement to the feature for the purchasing customer.
+        name: stripe_entitlements_feature Resource - terraform-provider-stripe
+        title: stripe_entitlements_feature Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+            id: (String) The ID of this resource.
+            lookup_key: (String) A unique key you provide as your own system identifier. This may be up to 80 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            name: (String) The feature's name, for your own purpose, not meant to be displayable to the customer.
+        importStatements: []
+    stripe_price Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: 'Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. Products https://stripe.com/docs/api#products help you track inventory or provisioning, and prices help you track payment terms. Different physical goods or levels of service should be represented by products, and pricing options should be represented by prices. This approach lets you change prices without having to change your provisioning scheme. For example, you might have a single "gold" product that has prices for $10/month, $100/year, and €9 once. Related guides: Set up a subscription https://stripe.com/docs/billing/subscriptions/set-up-subscription, create an invoice https://stripe.com/docs/billing/invoices/create, and more about products and prices https://stripe.com/docs/products-prices/overview.'
+        name: stripe_price Resource - terraform-provider-stripe
+        title: stripe_price Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether the price can be used for new purchases. Defaults to true.
+            billing_scheme: (String) Describes how to compute the price per period. Either per_unit or tiered. per_unit indicates that the fixed amount (specified in unit_amount or unit_amount_decimal) will be charged per unit in quantity (for prices with usage_type=licensed), or per unit of total usage (for prices with usage_type=metered). tiered indicates that the unit pricing will be computed using a tiering strategy as defined using the tiers and tiers_mode attributes.
+            currency: (String) Three-letter ISO currency code, in lowercase. Must be a supported currency.
+            currency_options: (Block List) Prices defined in each available currency option. Each key must be a three-letter ISO currency code and a supported currency. (see below for nested schema)
+            custom_unit_amount: '(Block List, Max: 1) When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. (see below for nested schema)'
+            enabled: (Boolean) Pass in true to enable custom_unit_amount, otherwise omit custom_unit_amount.
+            flat_amount: (Number) The flat billing amount for an entire tier, regardless of the number of units in the tier.
+            flat_amount_decimal: (String) Same as flat_amount, but accepts a decimal value representing an integer in the minor units of the currency. Only one of flat_amount and flat_amount_decimal can be set.
+            id: (String) The ID of this resource.
+            interval: (String) Specifies billing frequency. Either day, week, month or year.
+            interval_count: (Number) The number of intervals between subscription billings. For example, interval=month and interval_count=3 bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks).
+            key: (String)
+            lookup_key: (String) A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.
+            maximum: (Number) The maximum unit amount the customer can specify for this item.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+            meter: (String) The meter tracking the usage of a metered price
+            minimum: (Number) The minimum unit amount the customer can specify for this item. Must be at least the minimum charge amount.
+            name: (String) The product's name, meant to be displayable to the customer.
+            nickname: (String) A brief description of the price, hidden from customers.
+            preset: (Number) The starting unit amount which can be updated by the customer.
+            product: (String) The ID of the Product that this Price will belong to.
+            product_data: '(Block List, Max: 1) These fields can be used to create a new product that this price will belong to. (see below for nested schema)'
+            recurring: '(Block List, Max: 1) The recurring components of a price such as interval and usage_type. (see below for nested schema)'
+            statement_descriptor: (String) An arbitrary string to be displayed on your customer's credit card or bank statement. While most banks display this information consistently, some may display it incorrectly or not at all. This may be up to 22 characters. The statement description may not include <, >, \, \", ' characters, and will appear on your customer's statement in capital letters. Non-ASCII characters are automatically stripped.
+            tax_behavior: (String) Only required if a default tax behavior was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of inclusive, exclusive, or unspecified. Once specified as either inclusive or exclusive, it cannot be changed.
+            tax_code: (String) A tax code ID.
+            tiers: (Block List) Each element represents a pricing tier. This parameter requires billing_scheme to be set to tiered. See also the documentation for billing_scheme. (see below for nested schema)
+            tiers_mode: (String) Defines if the tiering price should be graduated or volume based. In volume-based tiering, the maximum quantity within a period determines the per unit price, in graduated tiering pricing can successively change as the quantity grows.
+            trial_period_days: (Number) Default number of trial days when subscribing a customer to this price using trial_from_plan=true.
+            type: (String) One of one_time or recurring depending on whether the price is for a one-time purchase or a recurring (subscription) purchase.
+            unit_amount: (Number) A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of unit_amount, unit_amount_decimal, or custom_unit_amount is required, unless billing_scheme=tiered.
+            unit_label: (String) A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal.
+            up_to: (String)
+            usage_type: (String) Configures how the quantity per period should be determined. Can be either metered or licensed. licensed automatically bills the quantity set when adding it to a subscription. metered aggregates the total usage based on usage records. Defaults to licensed.
+        importStatements: []
+    stripe_product Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: 'Products describe the specific goods or services you offer to your customers. For example, you might offer a Standard and Premium version of your goods or service; each version would be a separate Product. They can be used in conjunction with Prices https://stripe.com/docs/api#prices to configure pricing in Payment Links, Checkout, and Subscriptions. Related guides: Set up a subscription https://stripe.com/docs/billing/subscriptions/set-up-subscription, share a Payment Link https://stripe.com/docs/payment-links, accept payments with Checkout https://stripe.com/docs/payments/accept-a-payment#create-product-prices-upfront, and more about Products and Prices https://stripe.com/docs/products-prices/overview'
+        name: stripe_product Resource - terraform-provider-stripe
+        title: stripe_product Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether the product is currently available for purchase. Defaults to true.
+            currency: (String) Three-letter ISO currency code, in lowercase. Must be a supported currency.
+            currency_options: (Block List) Prices defined in each available currency option. Each key must be a three-letter ISO currency code and a supported currency. (see below for nested schema)
+            custom_unit_amount: '(Block List, Max: 1) When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links. (see below for nested schema)'
+            default_price_data: '(Block List, Max: 1) Data used to generate a new Price object. This Price will be set as the default price for this product. (see below for nested schema)'
+            description: (String) The product's description, meant to be displayable to the customer. Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
+            enabled: (Boolean) Pass in true to enable custom_unit_amount, otherwise omit custom_unit_amount.
+            height: (Number) Height, in inches. Maximum precision is 2 decimal places.
+            id: (String) The ID of this resource.
+            images: (List of String) A list of up to 8 URLs of images for this product, meant to be displayable to the customer.
+            interval: (String) Specifies billing frequency. Either day, week, month or year.
+            interval_count: (Number) The number of intervals between subscription billings. For example, interval=month and interval_count=3 bills every 3 months. Maximum of three years interval allowed (3 years, 36 months, or 156 weeks).
+            key: (String)
+            length: (Number) Length, in inches. Maximum precision is 2 decimal places.
+            marketing_features: (Block List) A list of up to 15 marketing features for this product. These are displayed in pricing tables. (see below for nested schema)
+            maximum: (Number) The maximum unit amount the customer can specify for this item.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+            minimum: (Number) The minimum unit amount the customer can specify for this item. Must be at least the minimum charge amount.
+            name: (String) The product's name, meant to be displayable to the customer.
+            package_dimensions: '(Block List, Max: 1) The dimensions of this product for shipping purposes. (see below for nested schema)'
+            preset: (Number) The starting unit amount which can be updated by the customer.
+            recurring: '(Block List, Max: 1) The recurring components of a price such as interval and interval_count. (see below for nested schema)'
+            shippable: (Boolean) Whether this product is shipped (i.e., physical goods).
+            statement_descriptor: (String) An arbitrary string to be displayed on your customer's credit card or bank statement. While most banks display this information consistently, some may display it incorrectly or not at all. This may be up to 22 characters. The statement description may not include <, >, \, \", ' characters, and will appear on your customer's statement in capital letters. Non-ASCII characters are automatically stripped. It must contain at least one letter. Only used for subscription payments.
+            tax_behavior: (String) Only required if a default tax behavior was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of inclusive, exclusive, or unspecified. Once specified as either inclusive or exclusive, it cannot be changed.
+            tax_code: (String) A tax code ID.
+            tiers: (List of List of String) Each element represents a pricing tier. This parameter requires billing_scheme to be set to tiered. See also the documentation for billing_scheme.
+            type: (String) The type of the product. Defaults to service if not explicitly specified, enabling use of this product with Subscriptions and Plans. Set this parameter to good to use this product with Orders and SKUs. On API versions before 2018-02-05, this field defaults to good for compatibility reasons.
+            unit_amount: (Number) A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of unit_amount, unit_amount_decimal, or custom_unit_amount is required.
+            unit_label: (String) A label that represents units of this product. When set, this will be included in customers' receipts, invoices, Checkout, and the customer portal.
+            url: (String) A URL of a publicly-accessible webpage for this product.
+            weight: (Number) Weight, in ounces. Maximum precision is 2 decimal places.
+            width: (Number) Width, in inches. Maximum precision is 2 decimal places.
+        importStatements: []
+    stripe_promotion_code Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Promotion Code represents a customer-redeemable code for an underlying promotion. You can create multiple codes for a single promotion. If you enable promotion codes in your customer portal configuration https://stripe.com/docs/customer-management/configure-portal, then customers can redeem a code themselves when updating a subscription in the portal. Customers can also view the currently active promotion codes and coupons on each of their subscriptions in the portal.
+        name: stripe_promotion_code Resource - terraform-provider-stripe
+        title: stripe_promotion_code Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether the promotion code is currently active.
+            code: (String) The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), and digits (0-9). If left blank, we will generate one automatically.
+            coupon: (String) If promotion type is coupon, the coupon for this promotion code.
+            currency_options: (Block List) Promotion codes defined in each available currency option. Each key must be a three-letter ISO currency code and a supported currency. (see below for nested schema)
+            customer: (String) The customer that this promotion code can be used by. If not set, the promotion code can be used by all customers.
+            customer_account: (String) The account that this promotion code can be used by. If not set, the promotion code can be used by all accounts.
+            expires_at: (Number) The timestamp at which this promotion code will expire. If the coupon has specified a redeems_by, then this value cannot be after the coupon's redeems_by.
+            first_time_transaction: (Boolean) A Boolean indicating if the Promotion Code should only be redeemed for Customers without any successful payments or invoices
+            id: (String) The ID of this resource.
+            key: (String)
+            max_redemptions: (Number) A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a max_redemptions, then this value cannot be greater than the coupon's max_redemptions.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+            minimum_amount: (Number) Minimum amount required to redeem this Promotion Code into a Coupon (e.g., a purchase must be $100 or more to work).
+            minimum_amount_currency: (String) Three-letter ISO code for minimum_amount
+            promotion: '(Block List, Min: 1, Max: 1) The promotion referenced by this promotion code. (see below for nested schema)'
+            restrictions: '(Block List, Max: 1) Settings that restrict the redemption of the promotion code. (see below for nested schema)'
+            times_redeemed: (Number) Number of times this promotion code has been used.
+            type: (String) Specifies the type of promotion.
+        importStatements: []
+    stripe_shipping_rate Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: Shipping rates describe the price of shipping presented to your customers and applied to a purchase. For more information, see Charge for shipping https://stripe.com/docs/payments/during-payment/charge-shipping.
+        name: stripe_shipping_rate Resource - terraform-provider-stripe
+        title: stripe_shipping_rate Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether the shipping rate can be used for new purchases. Defaults to true.
+            amount: (Number) A non-negative integer in cents representing how much to charge.
+            currency: (String) Three-letter ISO currency code, in lowercase. Must be a supported currency.
+            currency_options: (Block List) Shipping rates defined in each available currency option. Each key must be a three-letter ISO currency code and a supported currency. (see below for nested schema)
+            delivery_estimate: '(Block List, Max: 1) The estimated range for how long shipping will take, meant to be displayable to the customer. This will appear on CheckoutSessions. (see below for nested schema)'
+            display_name: (String) The name of the shipping rate, meant to be displayable to the customer. This will appear on CheckoutSessions.
+            fixed_amount: '(Block List, Max: 1) Describes a fixed amount to charge for shipping. Must be present if type is fixed_amount. (see below for nested schema)'
+            id: (String) The ID of this resource.
+            key: (String)
+            maximum: '(Block List, Max: 1) The upper bound of the estimated range. If empty, represents no upper bound i.e., infinite. (see below for nested schema)'
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+            minimum: '(Block List, Max: 1) The lower bound of the estimated range. If empty, represents no lower bound. (see below for nested schema)'
+            tax_behavior: (String) Specifies whether the rate is considered inclusive of taxes or exclusive of taxes. One of inclusive, exclusive, or unspecified.
+            tax_code: (String) A tax code ID. The Shipping tax code is txcd_92010001.
+            type: (String) The type of calculation to use on the shipping rate.
+            unit: (String) A unit of time.
+            value: (Number) Must be greater than 0.
+        importStatements: []
+    stripe_tax_rate Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: 'Tax rates can be applied to invoices, subscriptions and Checkout Sessions to collect tax. Related guide: Tax rates'
+        name: stripe_tax_rate Resource - terraform-provider-stripe
+        title: stripe_tax_rate Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Flag determining whether the tax rate is active or inactive (archived). Inactive tax rates cannot be used with new applications or Checkout Sessions, but will still work for subscriptions and invoices that already have it set.
+            country: (String) Two-letter country code (ISO 3166-1 alpha-2).
+            description: (String) An arbitrary string attached to the tax rate for your internal use only. It will not be visible to your customers.
+            display_name: (String) The display name of the tax rate, which will be shown to users.
+            effective_percentage: (Number) Actual/effective tax rate percentage out of 100. For tax calculations with automatic_tax[enabled]=true, this percentage reflects the rate actually used to calculate tax based on the product's taxability and whether the user is registered to collect taxes in the corresponding jurisdiction.
+            id: (String) The ID of this resource.
+            inclusive: (Boolean) This specifies if the tax rate is inclusive or exclusive.
+            jurisdiction: (String) The jurisdiction for the tax rate. You can use this label field for tax reporting purposes. It also appears on your customer’s invoice.
+            jurisdiction_level: (String) The level of the jurisdiction that imposes this tax rate. Will be null for manually defined tax rates.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to metadata.
+            percentage: (Number) This represents the tax rate percent out of 100.
+            rate_type: (String) Indicates the type of tax rate applied to the taxable amount. This value can be null when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
+            state: (String) ISO 3166-2 subdivision code, without country prefix. For example, "NY" for New York, United States.
+            tax_type: (String) The high-level tax type, such as vat or sales_tax.
+        importStatements: []
+    stripe_v2_billing_license_fee Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A License Fee represents a versioned recurring charge for a Licensed Item, typically used for seat-based or quantity-based pricing. Each License Fee defines the pricing structure (flat unit amount or tiered pricing) and service interval. After creating a License Fee, you can subscribe customers to it by creating a License Fee Subscription.
+        name: stripe_v2_billing_license_fee Resource - terraform-provider-stripe
+        title: stripe_v2_billing_license_fee Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether this License Fee is active. Inactive License Fees cannot be used in new activations or be modified.
+            currency: (String) Three-letter ISO currency code, in lowercase. Must be a supported currency.
+            display_name: (String) A customer-facing name for the License Fee. This name is used in Stripe-hosted products like the Customer Portal and Checkout. It does not show up on Invoices. Maximum length of 250 characters.
+            flat_amount: (String) Price for the entire tier, represented as a decimal string in minor currency units with at most 12 decimal places.
+            id: (String) The ID of this resource.
+            latest_version: (String) The ID of the license fee's most recently created version.
+            licensed_item: (String) The Licensed Item that this License Fee binds to.
+            live_version: (String) The ID of the License Fee Version that will be used by all subscriptions when no specific version is specified.
+            lookup_key: (String) An internal key you can use to search for a particular license fee. Maximum length of 200 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            service_interval: (String) The interval for assessing service. For example, a monthly license fee with a rate of $1 for the first 10 "workloads" and $2 thereafter means "$1 per workload up to 10 workloads during a month of service." This is similar to but distinct from billing interval; the service interval deals with the rate at which the customer accumulates fees, while the billing interval in Cadence deals with the rate the customer is billed.
+            service_interval_count: (Number) The length of the interval for assessing service. For example, set this to 3 and service_interval to \"month\" in order to specify quarterly service.
+            tax_behavior: (String) The Stripe Tax tax behavior - whether the license fee is inclusive or exclusive of tax.
+            tiering_mode: (String) Defines whether the tiered price should be graduated or volume-based. In volume-based tiering, the maximum quantity within a period determines the per-unit price. In graduated tiering, the pricing changes as the quantity grows into new tiers. Can only be set if tiers is set.
+            tiers: (Block List) Each element represents a pricing tier. Cannot be set if unit_amount is provided. (see below for nested schema)
+            unit_amount: (String) The per-unit amount to be charged, represented as a decimal string in minor currency units with at most 12 decimal places. Cannot be set if tiers is provided.
+            up_to_decimal: (String) Up to and including this quantity will be contained in the tier. Only one of up_to_decimal and up_to_inf may be set.
+            up_to_inf: (String) No upper bound to this tier. Only one of up_to_decimal and up_to_inf may be set.
+        importStatements: []
+    stripe_v2_billing_licensed_item Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Licensed Item represents a billable item whose pricing is based on license fees. You can use license fees to specify the pricing and create subscriptions to these items.
+        name: stripe_v2_billing_licensed_item Resource - terraform-provider-stripe
+        title: stripe_v2_billing_licensed_item Resource - terraform-provider-stripe
+        argumentDocs:
+            display_name: (String) Description that customers will see in the invoice line item. Maximum length of 250 characters.
+            id: (String) The ID of this resource.
+            lookup_key: (String) An internal key you can use to search for a particular billable item. Must be unique among billable items. Maximum length of 200 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            unit_label: (String) The unit to use when displaying prices for this billable item in places like Checkout. For example, set this field to "seat" for Checkout to display "(price) per seat", or "environment" to display "(price) per environment". Maximum length of 100 characters.
+        importStatements: []
+    stripe_v2_billing_metered_item Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Metered Item represents a billable item whose pricing is based on usage, measured by a meter. You can use rate cards to specify the pricing and create subscriptions to these items.
+        name: stripe_v2_billing_metered_item Resource - terraform-provider-stripe
+        title: stripe_v2_billing_metered_item Resource - terraform-provider-stripe
+        argumentDocs:
+            dimension: (String) A Meter dimension.
+            display_name: (String) Description that customers will see in the invoice line item. Maximum length of 250 characters.
+            id: (String) The ID of this resource.
+            invoice_presentation_dimensions: (List of String) Optional array of Meter dimensions to group event dimension keys for invoice line items.
+            lookup_key: (String) An internal key you can use to search for a particular billable item. Must be unique among billable items. Maximum length of 200 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            meter: (String) ID of the Meter that measures usage for this Metered Item.
+            meter_segment_conditions: (Block List) Optional array of Meter segments to filter event dimension keys for billing. (see below for nested schema)
+            unit_label: (String) The unit to use when displaying prices for this billable item in places like Checkout. For example, set this field to "CPU-hour" for Checkout to display "(price) per CPU-hour", or "1 million events" to display "(price) per 1 million events". Maximum length of 100 characters.
+            value: (String) To count usage towards this metered item, the dimension must have this value.
+        importStatements: []
+    stripe_v2_billing_pricing_plan Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Pricing Plan represents a bundled collection of billing components that define how customers are charged. Each plan can include multiple components such as Rate Cards for usage-based pricing, License Fees for recurring charges, and Service Actions for recurring credit grants. After creating a Pricing Plan, you can subscribe customers to it by creating a Pricing Plan Subscription.
+        name: stripe_v2_billing_pricing_plan Resource - terraform-provider-stripe
+        title: stripe_v2_billing_pricing_plan Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether the PricingPlan is active.
+            currency: (String) The currency of the PricingPlan.
+            description: (String) Description of pricing plan subscription.
+            display_name: (String) Display name of the PricingPlan. Maximum 250 characters.
+            id: (String) The ID of this resource.
+            latest_version: (String) The ID of the latest version of the PricingPlan.
+            live_version: (String) The ID of the live version of the PricingPlan.
+            lookup_key: (String) An internal key you can use to search for a particular PricingPlan. Maximum length of 200 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            tax_behavior: (String) The Stripe Tax tax behavior - whether the PricingPlan is inclusive or exclusive of tax.
+        importStatements: []
+    stripe_v2_billing_pricing_plan_component Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Pricing Plan Component represents an individual billing element within a Pricing Plan. Components can be Rate Cards for usage-based charges, License Fees for recurring fixed charges, or Service Actions for recurring credit grants. Each component is associated with a specific version of the Pricing Plan and defines one aspect of how customers are billed.
+        name: stripe_v2_billing_pricing_plan_component Resource - terraform-provider-stripe
+        title: stripe_v2_billing_pricing_plan_component Resource - terraform-provider-stripe
+        argumentDocs:
+            id: (String) The ID of this resource.
+            license_fee: '(Block List, Max: 1) Details if this component is a License Fee. (see below for nested schema)'
+            lookup_key: (String) An identifier that can be used to find this component.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            pricing_plan: (String) The ID of the Pricing Plan this component belongs to.
+            pricing_plan_id: '(String) Path parameter: pricing_plan_id'
+            pricing_plan_version: (String) The ID of the Pricing Plan Version this component belongs to.
+            rate_card: '(Block List, Max: 1) Details if this component is a Rate Card. (see below for nested schema)'
+            service_action: '(Block List, Max: 1) Details if this component is a Service Action. (see below for nested schema)'
+            type: (String) The type of the PricingPlanComponent.
+            version: (String) The version of the LicenseFee. Defaults to 'latest', if not specified.
+        importStatements: []
+    stripe_v2_billing_rate_card Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Rate Card represents a versioned set of usage-based prices (rates). Each rate is associated with one Metered Item and defines how much to charge for usage of that item. After you've set up a RateCard, you can subscribe customers to it by creating a Rate Card Subscription.
+        name: stripe_v2_billing_rate_card Resource - terraform-provider-stripe
+        title: stripe_v2_billing_rate_card Resource - terraform-provider-stripe
+        argumentDocs:
+            active: (Boolean) Whether this RateCard is active. Inactive RateCards cannot be used in new activations or have new rates added.
+            currency: (String) The currency of this RateCard.
+            display_name: (String) A customer-facing name for the RateCard. This name is used in Stripe-hosted products like the Customer Portal and Checkout. It does not show up on Invoices. Maximum length of 250 characters.
+            id: (String) The ID of this resource.
+            latest_version: (String) The ID of this rate card's most recently created version.
+            live_version: (String) The ID of the Rate Card Version that will be used by all subscriptions when no specific version is specified.
+            lookup_key: (String) An internal key you can use to search for a particular RateCard. Maximum length of 200 characters.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            service_interval: (String) The interval for assessing service. For example, a monthly RateCard with a rate of $1 for the first 10 "workloads" and $2 thereafter means "$1 per workload up to 10 workloads during a month of service." This is similar to but distinct from billing interval; the service interval deals with the rate at which the customer accumulates fees, while the billing interval in Cadence deals with the rate the customer is billed.
+            service_interval_count: (Number) The length of the interval for assessing service. For example, set this to 3 and service_interval to \"month\" in order to specify quarterly service.
+            tax_behavior: (String) The Stripe Tax tax behavior - whether the rates are inclusive or exclusive of tax.
+        importStatements: []
+    stripe_v2_billing_rate_card_rate Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: A Rate Card Rate represents a single usage-based price within a Rate Card. Each rate binds to one Metered Item and defines the pricing structure for that item, including either a flat unit amount or tiered pricing. Rates support features like graduated or volume-based tiering, quantity transformations, and custom pricing units.
+        name: stripe_v2_billing_rate_card_rate Resource - terraform-provider-stripe
+        title: stripe_v2_billing_rate_card_rate Resource - terraform-provider-stripe
+        argumentDocs:
+            flat_amount: (String) Price for the entire tier, represented as a decimal string in minor currency units with at most 12 decimal places.
+            id: (String) The ID of this resource.
+            metadata: (Map of String) Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+            metered_item: (String) The Metered Item that this rate binds to.
+            rate_card: (String) The ID of the Rate Card it belongs to.
+            rate_card_id: '(String) Path parameter: rate_card_id'
+            rate_card_version: (String) The ID of the Rate Card Version it was created on.
+            tiering_mode: (String) Defines whether the tiered price should be graduated or volume-based. In volume-based tiering, the maximum quantity within a period determines the per-unit price. In graduated tiering, the pricing changes as the quantity grows into new tiers. One of unit_amount, tiers, or custom_pricing_unit_amount is required.
+            tiers: (Block List) Each element represents a pricing tier. One of unit_amount, tiers, or custom_pricing_unit_amount is required. (see below for nested schema)
+            unit_amount: (String) The per-unit amount to be charged, represented as a decimal string in minor currency units with at most 12 decimal places. One of unit_amount, tiers, or custom_pricing_unit_amount is required.
+            up_to_decimal: (String) Up to and including this quantity will be contained in the tier. Only one of up_to_decimal and up_to_inf may be set.
+            up_to_inf: (String) No upper bound to this tier. Only one of up_to_decimal and up_to_inf may be set.
+        importStatements: []
+    stripe_v2_billing_service_action Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: Service Actions represent actions applied during service assessment periods, such as granting credits to a customer.
+        name: stripe_v2_billing_service_action Resource - terraform-provider-stripe
+        title: stripe_v2_billing_service_action Resource - terraform-provider-stripe
+        argumentDocs:
+            amount: '(Block List, Min: 1, Max: 1) The amount of the credit grant. (see below for nested schema)'
+            applicability_config: '(Block List, Min: 1, Max: 1) Defines the scope where the credit grant is applicable. (see below for nested schema)'
+            billable_items: (List of String) The billable items to apply the credit grant to.
+            category: (String) The category of the credit grant.
+            credit_grant: '(Block List, Max: 1) Details for the credit grant. Required if type is credit_grant. (see below for nested schema)'
+            currency: (String) Three-letter ISO currency code, in lowercase. Must be a supported currency.
+            custom_pricing_unit: '(Block List, Max: 1) The custom pricing unit amount of the credit grant. Required if type is custom_pricing_unit. (see below for nested schema)'
+            expiry_config: '(Block List, Min: 1, Max: 1) The expiry configuration for the credit grant. (see below for nested schema)'
+            id: (String) The ID of this resource.
+            lookup_key: (String) An internal key you can use to search for this service action. Maximum length of 200 characters.
+            monetary: '(Block List, Max: 1) The monetary amount of the credit grant. Required if type is monetary. (see below for nested schema)'
+            name: (String) A descriptive name shown in dashboard.
+            price_type: (String) The price type that credit grants can apply to. We currently only support the metered price type. This will apply to metered prices and rate cards. Cannot be used in combination with billable_items.
+            priority: (Number) The desired priority for applying this credit grant. If not specified, it will be set to the default value of 50. The highest priority is 0 and the lowest is 100.
+            scope: '(Block List, Min: 1, Max: 1) The applicability scope of the credit grant. (see below for nested schema)'
+            service_interval: (String) The interval for assessing service.
+            service_interval_count: (Number) The length of the interval for assessing service.
+            type: (String) The type of the service action.
+            value: (String) The value of the credit grant, decimal value represented as a string.
+        importStatements: []
+    stripe_v2_core_event_destination Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: Set up an event destination to receive events from Stripe across multiple destination types, including webhook endpoints https://docs.stripe.com/webhooks and Amazon EventBridge https://docs.stripe.com/event-destinations/eventbridge. Event destinations support receiving thin events https://docs.stripe.com/api/v2/events and snapshot events https://docs.stripe.com/api/events.
+        name: stripe_v2_core_event_destination Resource - terraform-provider-stripe
+        title: stripe_v2_core_event_destination Resource - terraform-provider-stripe
+        argumentDocs:
+            amazon_eventbridge: '(Block List, Max: 1) Amazon EventBridge configuration. (see below for nested schema)'
+            aws_account_id: (String) The AWS account ID.
+            aws_event_source_arn: (String) The ARN of the AWS event source.
+            aws_event_source_status: (String) The state of the AWS event source.
+            aws_region: (String) The region of the AWS event source.
+            description: (String) An optional description of what the event destination is used for.
+            enabled_events: (List of String) The list of events to enable for this endpoint.
+            event_payload: (String) Payload type of events being subscribed to.
+            events_from: (List of String) Where events should be routed from.
+            id: (String) The ID of this resource.
+            metadata: (Map of String) Metadata.
+            name: (String) Event destination name.
+            signing_secret: (String) The signing secret of the webhook endpoint, only includable on creation.
+            snapshot_api_version: (String) If using the snapshot event payload, the API version events are rendered as.
+            status: (String) Status. It can be set to either enabled or disabled.
+            type: (String) Event destination type.
+            url: (String) The URL of the webhook endpoint.
+            webhook_endpoint: '(Block List, Max: 1) Webhook endpoint configuration. (see below for nested schema)'
+        importStatements: []
+    stripe_webhook_endpoint Resource - terraform-provider-stripe:
+        subCategory: ""
+        description: 'You can configure webhook endpoints https://docs.stripe.com/webhooks/ via the API to be notified about events that happen in your Stripe account or connected accounts. Most users configure webhooks from the dashboard https://dashboard.stripe.com/webhooks, which provides a user interface for registering and testing your webhook endpoints. Related guide: Setting up webhooks https://docs.stripe.com/webhooks/configure'
+        name: stripe_webhook_endpoint Resource - terraform-provider-stripe
+        title: stripe_webhook_endpoint Resource - terraform-provider-stripe
+        argumentDocs:
+            api_version: (String) Events sent to this endpoint will be generated with this Stripe Version instead of your account's default Stripe Version.
+            application: (String) The ID of the associated Connect application.
+            connect: (Boolean) Whether this endpoint should receive events from connected accounts (true), or from your account (false). Defaults to false.
+            description: (String)
+            enabled_events: (List of String) The list of events to enable for this endpoint. You may specify ['*'] to enable all events, except those that require explicit selection.
+            id: (String) The ID of this resource.
+            metadata: (Map of String)
+            secret: (String, Sensitive) The endpoint's secret, used to generate webhook signatures. Only returned at creation.
+            status: (String) The status of the webhook. It can be enabled or disabled.
+            url: (String) The URL of the webhook endpoint.
+        importStatements: []

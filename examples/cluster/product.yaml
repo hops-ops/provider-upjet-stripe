@@ -1,0 +1,10 @@
+apiVersion: catalog.stripe.crossplane.io/v1alpha1
+kind: Product
+metadata:
+  name: pro-plan
+spec:
+  providerConfigRef:
+    name: default
+  forProvider:
+    name: Pro Plan
+    description: Professional tier with advanced features

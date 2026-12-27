@@ -1,0 +1,17 @@
+# Build output
+_output/
+.cache/
+.work/
+
+# Generator workspace
+.tmp/
+
+# Local terraform-mirror config
+.terraformrc
+
+# Local credentials
+examples/providerconfig/secret.yaml
+
+# Compiled binaries
+/provider
+/generator
