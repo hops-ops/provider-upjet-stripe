@@ -1,0 +1,21 @@
+[
+  "stripe_billing_meter",
+  "stripe_coupon",
+  "stripe_customer",
+  "stripe_entitlements_feature",
+  "stripe_price",
+  "stripe_product",
+  "stripe_promotion_code",
+  "stripe_shipping_rate",
+  "stripe_tax_rate",
+  "stripe_v2_billing_license_fee",
+  "stripe_v2_billing_licensed_item",
+  "stripe_v2_billing_metered_item",
+  "stripe_v2_billing_pricing_plan",
+  "stripe_v2_billing_pricing_plan_component",
+  "stripe_v2_billing_rate_card",
+  "stripe_v2_billing_rate_card_rate",
+  "stripe_v2_billing_service_action",
+  "stripe_v2_core_event_destination",
+  "stripe_webhook_endpoint"
+]

@@ -1,0 +1,48 @@
+apiVersion: catalog.stripe.m.crossplane.io/v1alpha1
+kind: Product
+metadata:
+  name: pro-plan
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    name: Pro Plan
+    description: Professional tier with advanced features
+    metadata:
+      managed-by: crossplane
+---
+apiVersion: catalog.stripe.m.crossplane.io/v1alpha1
+kind: Price
+metadata:
+  name: pro-monthly
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    currency: usd
+    unitAmount: 2900
+    productRef:
+      name: pro-plan
+    recurring:
+      - interval: month
+---
+apiVersion: catalog.stripe.m.crossplane.io/v1alpha1
+kind: BillingMeter
+metadata:
+  name: api-requests
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    displayName: API Requests
+    eventName: api_request
+    defaultAggregation:
+      - formula: sum
+    valueSettings:
+      - eventPayloadKey: value

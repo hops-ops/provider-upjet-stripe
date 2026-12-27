@@ -1,0 +1,13 @@
+apiVersion: meta.pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-upjet-stripe
+  annotations:
+    meta.crossplane.io/maintainer: Hops <ops@ops.com.ai>
+    meta.crossplane.io/source: github.com/hops-ops/provider-upjet-stripe
+    meta.crossplane.io/license: Apache-2.0
+    meta.crossplane.io/description: Crossplane provider for Stripe, generated from stripe/terraform-provider-stripe via Upjet.
+    friendly-name.meta.crossplane.io: Provider Stripe
+spec:
+  capabilities:
+    - SafeStart

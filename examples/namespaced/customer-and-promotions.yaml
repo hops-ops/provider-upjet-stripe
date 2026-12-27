@@ -1,0 +1,44 @@
+apiVersion: customers.stripe.m.crossplane.io/v1alpha1
+kind: Customer
+metadata:
+  name: example-customer
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    name: Example Customer
+    email: billing@example.com
+    metadata:
+      managed-by: crossplane
+---
+apiVersion: promotions.stripe.m.crossplane.io/v1alpha1
+kind: Coupon
+metadata:
+  name: launch-20
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    name: Launch 20% off
+    percentOff: 20
+    duration: once
+---
+apiVersion: promotions.stripe.m.crossplane.io/v1alpha1
+kind: PromotionCode
+metadata:
+  name: launch20
+  namespace: default
+spec:
+  providerConfigRef:
+    name: default
+    kind: ProviderConfig
+  forProvider:
+    code: LAUNCH20
+    promotion:
+      - type: coupon
+        couponRef:
+          name: launch-20
